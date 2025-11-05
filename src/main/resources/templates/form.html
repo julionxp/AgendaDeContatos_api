@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns="http://www.thymeleaf.org">
+<head>
+    <title>Novo Contato</title>
+    <link rel="stylesheet"  th:href="@{/css/style.css}">
+</head>
+<body>
+    <!-- <h1 th:text="${contato.id != null} ? 'Editar Contato' : 'Novo Contato'"></h1> -->
+
+    <form th:object="${agenda}"  th:action="@{/form}"  method="post">
+        <input type="hidden" th:field="*{id}">
+        <label>Nome:</label>
+        <input type="text" th:field="*{nome}" required><br>
+
+        <label>Telefone:</label>
+        <input type="text" th:field="*{telefone}" required><br>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required><br>
+
+        <button type="submit">Salvar</button>
+        <a th:href="@{/lista}">Voltar</a>
+    </form>
+
+    <footer>
+        <p>© 2025 - Sistema de Agenda Contatos | Desenvolvido com 💻 por Júlio</p>
+    </footer>
+</body>
+</html>

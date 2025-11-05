@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns="http://www.thymeleaf.org">
+<head>
+    <title>Agenda de Contatos</title>
+    <link rel="stylesheet"  th:href="@{/css/style.css}">
+</head>
+<body>
+    <h1>Agenda de Contatos</h1>
+
+    <form th:action="@{/buscar}" method="get">
+        <input type="text" name="nome" placeholder="Buscar por nome" th:value="${termoBuscado}">
+        <button type="submit">Buscar</button>
+    </form>
+
+    <a th:href="@{/form}">+ Novo Contato</a>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="agenda : ${agendas}">
+                <td th:text="${agenda.nome}"></td>
+                <td th:text="${agenda.telefone}"></td>
+                <td th:text="${agenda.email}"></td>
+                <td>
+
+                    <a th:href="@{/editar/{id}(id=${agenda.id})}">Editar</a> <br>
+                    <a th:href="@{'/deletar/' + ${agenda.id}}" onclick="return confirm('Excluir este contato?')">Excluir</a>
+
+                </td>
+            </tr>
+
+            </tr>
+        </tbody>
+    </table>
+
+        <footer>
+            <p>© 2025 - Sistema de Agenda Contatos | Desenvolvido com 💻 por Júlio</p>
+        </footer>
+</body>
+</html>
